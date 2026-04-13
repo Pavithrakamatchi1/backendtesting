@@ -1,0 +1,23 @@
+package authentication;
+
+import static io.restassured.RestAssured.given;
+
+import org.testng.annotations.Test;
+
+public class BearerToeknauth {
+	@Test
+	public void basicauthorization() {
+		given()
+       .auth().oauth2("eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJsZUN3YUNPai00RXVlbzJkTFFrTmZuLXh2M0F3Nm5ZdWZtS0pINXBFWkNNIn0.eyJleHAiOjE3NjU5NTQzNjQsImlhdCI6MTc2NTk1Mjk4MywianRpIjoiNDRlODNhZTAtMjdkOS00MTgwLTg3OGEtMDlkNDBlNGMzZTJkIiwiaXNzIjoiaHR0cDovLzQ5LjI0OS4yOC4yMTg6ODE4MC9hdXRoL3JlYWxtcy9uaW56YSIsImF1ZCI6ImFjY291bnQiLCJzdWIiOiI0ODVlYTJhYi1kY2MzLTQwOGItOTUxZi04NGMwM2JmZDAwMmYiLCJ0eXAiOiJCZWFyZXIiLCJhenAiOiJuaW56YS1jbGllbnQiLCJzZXNzaW9uX3N0YXRlIjoiM2Q2N2RiNGUtYzI5Yy00MWMwLWJhZGEtN2IwZWUwOTM3YmQxIiwiYWNyIjoiMSIsImFsbG93ZWQtb3JpZ2lucyI6WyJodHRwOi8vNDkuMjQ5LjI4LjIxODo4MDkxIl0sInJlYWxtX2FjY2VzcyI6eyJyb2xlcyI6WyJkZWZhdWx0LXJvbGVzLW5pbnphIiwib2ZmbGluZV9hY2Nlc3MiLCJhZG1pbiIsInVtYV9hdXRob3JpemF0aW9uIl19LCJyZXNvdXJjZV9hY2Nlc3MiOnsiYWNjb3VudCI6eyJyb2xlcyI6WyJtYW5hZ2UtYWNjb3VudCIsIm1hbmFnZS1hY2NvdW50LWxpbmtzIiwidmlldy1wcm9maWxlIl19fSwic2NvcGUiOiJlbWFpbCBwcm9maWxlIiwic2lkIjoiM2Q2N2RiNGUtYzI5Yy00MWMwLWJhZGEtN2IwZWUwOTM3YmQxIiwiZW1haWxfdmVyaWZpZWQiOmZhbHNlLCJwcmVmZXJyZWRfdXNlcm5hbWUiOiJybWd5YW50cmEifQ.JbyBrHngxHGZc1zxdPJC_vjcsNxx6AJvQoClWuyV0HLaFxyXLS3FuOo5lNuIBeBAjZlMy86_vPfvyc7fErLdvyWMzhFZ-rtbm1p5PTH9rdUeT1gKuIxT75tufmB2GMDPnl8NY7R921-zWB_9d9hHY9Svy13WuAXcmy1zmwIg2D-8c04P8CR6Y0TdKrbNSYP9ImVRFO2Z7vXiq-Xl41EKkRxcWp-3UHXVunxel4aED7zPOQS2IHZwdbT9HLObSp1IhuYWl-Ly_ZRtmb5JXUazWS3mLrtZ4v0Wwz6veDyRvv-sa9zbEar0dhWDAOkattRd71fFV2fmQ6_yig_CscMS5Q")
+       .log().all()
+	    //bearer token provided here is static for every execution..it wont change until it expires..if anyone knows token it will be hacked
+		.when()
+		.get("http://49.249.28.218:8091/employees")
+
+
+		
+		.then()
+		.assertThat().statusCode(200)
+		.log().all();
+	}
+}
